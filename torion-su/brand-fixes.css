@@ -1,0 +1,7 @@
+.wave img{width:min(270px,55vw);min-width:0;margin-inline:auto}
+.channel-link{display:inline-flex;align-items:center;gap:.35em;font-weight:700;color:var(--copper-dark)}
+.footer-grid>div:last-child{flex-wrap:wrap;justify-content:flex-end}
+@media(min-width:901px){.community-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.community-grid{grid-template-columns:1fr}.footer-grid>div:last-child{justify-content:flex-start}}
+.channel{display:flex;flex-direction:column}
+.channel .btn{align-self:flex-start;margin-top:auto}

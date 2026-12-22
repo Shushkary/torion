@@ -1,0 +1,5 @@
+.hero-grid{align-items:start}
+.visual-card img{width:100%;height:auto}
+.footer-grid>div:last-child{flex-wrap:wrap;justify-content:flex-end}
+@media(min-width:861px){.hero .visual-card img{max-height:760px;object-fit:cover;object-position:center top}}
+@media(max-width:860px){.footer-grid>div:last-child{justify-content:flex-start}}

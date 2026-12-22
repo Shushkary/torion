@@ -1,0 +1,20 @@
+# Never commit secrets, backups or build artifacts.
+.env
+.env.*
+*.env
+*.bak
+*.bak.*
+*.bak-*
+*.pre-*
+*.previous-*
+*.tgz
+*.tar.gz
+*.zip
+*.dump
+*.sql
+*.log
+*.pdf.bak
+secrets/
+keys/
+*_key*
+*_token*

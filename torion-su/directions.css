@@ -1,0 +1,48 @@
+/* Directions (scenario) block: «Баня» and «Активная жизнь».
+   CSS-only radio tabs: no JS, keyboard-accessible radio group,
+   statically degrades to stacked panels if CSS fails. */
+
+.scenarios-section{background:#F5F0E9}
+
+.scenario-picker{position:relative;margin:0 0 40px}
+.scenario-radio{position:absolute;opacity:0;width:1px;height:1px}
+
+.scenarios-tabs{display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid #d8cbb9;margin-bottom:8px}
+.scenario-tab{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:14px 22px;border:1px solid #d8cbb9;border-bottom:0;border-radius:10px 10px 0 0;background:transparent;color:#655b50;font:600 14px/1.2 'Jost',sans-serif;cursor:pointer;letter-spacing:.01em;white-space:nowrap}
+.scenario-tab .tab-pack{font-weight:400;color:#a8703c;white-space:nowrap}
+.scenario-picker #directions-sauna:checked ~ .scenarios-tabs label[for="directions-sauna"],
+.scenario-picker #directions-active:checked ~ .scenarios-tabs label[for="directions-active"]{background:#211C17;color:#F5F0E9;border-color:#211C17}
+.scenario-picker #directions-sauna:checked ~ .scenarios-tabs label[for="directions-sauna"] .tab-pack,
+.scenario-picker #directions-active:checked ~ .scenarios-tabs label[for="directions-active"] .tab-pack{color:#cfab84}
+.scenario-tab:focus-visible{outline:3px solid #A8703C;outline-offset:2px}
+#directions-sauna:focus-visible ~ .scenarios-tabs label[for="directions-sauna"],
+#directions-active:focus-visible ~ .scenarios-tabs label[for="directions-active"]{outline:3px solid #A8703C;outline-offset:3px}
+
+.scenario-panels{border:1px solid #d8cbb9;border-radius:4px;background:#fff}
+.scenario-panel{display:none;padding:44px 44px 48px}
+.scenario-picker #directions-sauna:checked ~ .scenario-panels #panel-directions-sauna,
+.scenario-picker #directions-active:checked ~ .scenario-panels #panel-directions-active{display:grid}
+
+.scenario-panel{grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.scenario-media{margin:0;position:relative;min-width:0}
+.scenario-media>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.scenario-media figcaption{font-size:11px;line-height:1.5;color:#726759;padding:10px 0 0}
+.scenario-copy h3{font-size:clamp(30px,3.4vw,44px);line-height:1.06;margin:0 0 18px;color:#211C17}
+.scenario-copy h3 em{font-weight:400;color:#a8703c}
+.scenario-copy>p{font-size:17px;line-height:1.7;color:#5f554a;margin:0 0 18px;max-width:520px}
+.scenario-copy .scenario-facts{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px}
+.scenario-copy .scenario-facts li{position:relative;padding:13px 16px 13px 20px;border:1px solid #d8cbb9;border-radius:4px;background:#faf6f0;font-size:15px;color:#211C17}
+.scenario-copy .scenario-facts li b{font-weight:500}
+.scenario-copy .scenario-facts li:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#a8703c;border-radius:2px}
+.scenario-copy .btn{margin:6px 0 18px}
+.scenario-copy .scenario-note{font-size:12px;line-height:1.5;color:#736757;margin:0;max-width:460px}
+
+@media (max-width:900px){
+  .scenario-panel{grid-template-columns:1fr;gap:28px;padding:28px 22px 32px}
+  .scenario-copy h3{font-size:32px}
+  .scenarios-tabs{gap:8px}
+  .scenario-tab{flex:1 1 auto;padding:12px 14px;font-size:13px;gap:6px}
+}
+@media (max-width:520px){
+  .scenario-tab{white-space:normal;text-align:center}
+}
