@@ -1,0 +1,11 @@
+[Unit]
+Description=TORION capacity threshold check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/torion-capacity-monitor /
+User=root
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true

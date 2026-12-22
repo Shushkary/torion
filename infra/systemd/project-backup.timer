@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily verified project backup
+
+[Timer]
+OnCalendar=*-*-* 03:17:00
+RandomizedDelaySec=10m
+Persistent=true
+Unit=project-backup.service
+
+[Install]
+WantedBy=timers.target

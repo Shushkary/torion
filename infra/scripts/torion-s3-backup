@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ENV_FILE="${TORION_BACKUP_ENV_FILE:-/etc/torion/s3-backup.env}"
+
+umask 077
+# Export variables from the root-only env file so secrets never appear on argv.
+# shellcheck disable=SC1090
+set -a
+source "$ENV_FILE"
+set +a
+: "${RESTIC_REPOSITORY:?RESTIC_REPOSITORY is required}"
+: "${AWS_ACCESS_KEY_ID:?AWS_ACCESS_KEY_ID is required}"
+: "${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY is required}"
+: "${RESTIC_PASSWORD:?RESTIC_PASSWORD is required}"
+
+BACKUP_DIR="${TORION_BACKUP_DIR:-/var/lib/torion-backups}"
+# Stable path: keeps restic parent detection and retention grouping consistent.
+WORK_DIR="${BACKUP_DIR}/current"
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+
+rm -rf -- "$WORK_DIR"
+mkdir -p "$WORK_DIR"
+trap 'rm -rf -- "$WORK_DIR"' EXIT
+
+if [ "$(id -u)" -eq 0 ]; then
+  runuser -u postgres -- pg_dump -Fc torion_matrix > "$WORK_DIR/torion_matrix.dump"
+else
+  pg_dump -Fc torion_matrix > "$WORK_DIR/torion_matrix.dump"
+fi
+# Fail early if the dump is not a readable archive.
+pg_restore --list "$WORK_DIR/torion_matrix.dump" > /dev/null
+printf '%s\n' "TORION_BACKUP_STAMP=$STAMP" > "$WORK_DIR/manifest"
+
+# Initialise only when the repository truly does not exist (restic exit code 10).
+rc=0
+restic cat config > /dev/null 2>&1 || rc=$?
+if [ "$rc" -eq 10 ]; then
+  restic init
+elif [ "$rc" -ne 0 ]; then
+  echo "restic repository not accessible (exit $rc)" >&2
+  restic cat config > /dev/null
+  exit "$rc"
+fi
+
+restic backup "$WORK_DIR" --tag torion-matrix --tag postgres
+if [ "${TORION_BACKUP_APPLY_RETENTION:-0}" = "1" ]; then
+restic forget --group-by host,tags --tag torion-matrix \
+  --keep-daily 14 --keep-weekly 8 --keep-monthly 12 --prune
+else
+  restic forget --dry-run --group-by host,tags --tag torion-matrix --keep-daily 14 --keep-weekly 8 --keep-monthly 12
+  restic prune --dry-run
+fi
+restic check

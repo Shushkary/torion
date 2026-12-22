@@ -1,0 +1,29 @@
+# systemd unit для ИИ-ассистента ТОРИОН.
+# Установка: sudo cp torion-ai.service /etc/systemd/system/torion-ai.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now torion-ai
+# Переменный: ключ и настройки читаются из /etc/torion-ai.env (root-only).
+
+[Unit]
+Description=TORION AI Assistant (FastAPI proxy to AITUNNEL + RAG)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/torion-ai
+EnvironmentFile=/etc/torion-ai.env
+ExecStart=/opt/torion-ai/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8110 --workers 1
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+MemoryMax=256M
+TasksMax=64
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

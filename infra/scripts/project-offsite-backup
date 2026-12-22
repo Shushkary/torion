@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+exec 9>/run/lock/project-offsite-backup.lock
+flock -n 9 || {
+  echo 'Another off-site backup is already running.' >&2
+  exit 0
+}
+
+latest_manifest="$(find /var/backups/projects -maxdepth 1 -type f -name 'manifest-*.sha256' -mmin -180 -print -quit)"
+if [[ -z "$latest_manifest" ]]; then
+  echo 'No verified local backup newer than three hours.' >&2
+  exit 1
+fi
+
+(
+  cd /var/backups/projects
+  sha256sum --check "$(basename "$latest_manifest")"
+)
+
+# The repository has bucket-level COMPLIANCE retention. Restic lock objects
+# cannot be removed before expiry, so host-level flock is used instead.
+restic backup --no-lock \
+  --tag project-daily \
+  --exclude-caches \
+  /var/backups/projects \
+  /opt/torion/api \
+  /opt/nota \
+  /var/www/torion-su \
+  /var/www/torion-shop \
+  /var/www/zdorov-life \
+  /var/www/takt-ralta \
+  /var/www/takt-ralta-releases
+
+# Retention cleanup is deliberately separated from daily snapshots because
+# protected objects must not be deleted during the COMPLIANCE window.
+restic check --no-lock

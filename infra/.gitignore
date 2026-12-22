@@ -1,0 +1,19 @@
+# Secrets and environment files must never be committed.
+.env
+.env.*
+*.env
+*env
+secrets/
+keys/
+*.pem
+*.key
+id_rsa*
+known_hosts
+# Rotated/backup copies - git history is the replacement.
+*.bak
+*.bak.*
+*.bak-*
+*.pre-*
+*.previous-*
+*.before-*
+*.old

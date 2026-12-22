@@ -1,0 +1,20 @@
+[Unit]
+Description=TORION Telegram survey bot
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=torion
+Group=torion
+WorkingDirectory=/opt/torion/api
+EnvironmentFile=/etc/torion/api.env
+EnvironmentFile=/etc/torion/survey-bot.env
+ExecStart=/usr/bin/node /opt/torion/api/survey-bot.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

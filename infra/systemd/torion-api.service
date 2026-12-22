@@ -1,0 +1,23 @@
+[Unit]
+Description=TORION API
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=torion
+Group=torion
+WorkingDirectory=/opt/torion/api
+EnvironmentFile=/etc/torion/api.env
+EnvironmentFile=/etc/torion/survey-bot.env
+ExecStart=/usr/bin/node /opt/torion/api/server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/torion
+
+[Install]
+WantedBy=multi-user.target

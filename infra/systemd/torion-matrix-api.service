@@ -1,0 +1,26 @@
+[Unit]
+Description=TORION Matrix API (isolated OIDC boundary)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=torion
+Group=torion
+WorkingDirectory=/opt/torion-matrix
+EnvironmentFile=/opt/torion-matrix/config/oidc.env
+Environment=PYTHONPATH=/opt/torion-matrix/src
+EnvironmentFile=/etc/torion-matrix.env
+ExecStart=/opt/torion-matrix/.venv/bin/uvicorn --factory torion.adapters.http_api:create_app --host 127.0.0.1 --port 8091 --workers 1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/torion-matrix
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

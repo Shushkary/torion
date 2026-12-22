@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+backup_root='/var/backups/projects'
+database_root="$backup_root/postgresql"
+config_root="$backup_root/configuration"
+stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+
+install -d -o root -g root -m 0700 "$backup_root" "$database_root" "$config_root"
+workdir="$(mktemp -d "$backup_root/.backup-${stamp}.XXXXXX")"
+trap 'rm -rf -- "$workdir"' EXIT
+
+for database in torion svoya_nota; do
+  temporary_dump="$workdir/${database}-${stamp}.dump"
+  runuser -u postgres -- pg_dump --format=custom --no-owner --no-acl "$database" > "$temporary_dump"
+  pg_restore --list "$temporary_dump" >/dev/null
+  install -o root -g root -m 0600 "$temporary_dump" "$database_root/${database}-${stamp}.dump"
+done
+
+temporary_config="$workdir/configuration-${stamp}.tar.gz"
+tar --create --gzip --file="$temporary_config" --directory=/ \
+  etc/nginx \
+  etc/systemd/system \
+  etc/torion \
+  etc/nota \
+  etc/ssh/sshd_config \
+  etc/ssh/sshd_config.d \
+  etc/fail2ban \
+  etc/ufw \
+  srv/projects/README.md
+tar --list --file="$temporary_config" >/dev/null
+install -o root -g root -m 0600 "$temporary_config" "$config_root/configuration-${stamp}.tar.gz"
+
+(
+  cd "$backup_root"
+  sha256sum \
+    "postgresql/torion-${stamp}.dump" \
+    "postgresql/svoya_nota-${stamp}.dump" \
+    "configuration/configuration-${stamp}.tar.gz" \
+    > "manifest-${stamp}.sha256"
+  chmod 0600 "manifest-${stamp}.sha256"
+)
+
+find "$database_root" -type f -name '*.dump' -mtime +14 -delete
+find "$config_root" -type f -name '*.tar.gz' -mtime +14 -delete
+find "$backup_root" -maxdepth 1 -type f -name 'manifest-*.sha256' -mtime +14 -delete
+
+echo "Backup completed: $stamp"
