@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /*.bak-
+Disallow: /.svoya-nota-previous-
+Disallow: /svoya-nota/Svoya%20Nota/
+Sitemap: https://torion.su/sitemap.xml
+
+# Wildcard rules also apply to search and AI crawlers, including exclusions.

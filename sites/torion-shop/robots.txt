@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /*.bak-
+Disallow: /svoya-nota-app.pre-
+Disallow: /svoya-nota-app.previous-
+Sitemap: https://torion.shop/sitemap.xml

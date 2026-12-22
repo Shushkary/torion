@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="-140 -160 280 320" role="img" aria-labelledby="title desc">
+  <title id="title">Torion mark</title>
+  <desc id="desc">Rosette made of six copper hexagons</desc>
+  <defs>
+    <linearGradient id="copper" x1="0" y1="-150" x2="120" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D7A069"/>
+      <stop offset="0.52" stop-color="#A8703C"/>
+      <stop offset="1" stop-color="#7A4F26"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#copper)" stroke="#5D3519" stroke-width="2">
+    <polygon points="0,-45 38.97,-67.5 38.97,-112.5 0,-135 -38.97,-112.5 -38.97,-67.5"/>
+    <polygon points="77.94,0 116.91,-22.5 116.91,-67.5 77.94,-90 38.97,-67.5 38.97,-22.5"/>
+    <polygon points="77.94,90 116.91,67.5 116.91,22.5 77.94,0 38.97,22.5 38.97,67.5"/>
+    <polygon points="0,135 38.97,112.5 38.97,67.5 0,45 -38.97,67.5 -38.97,112.5"/>
+    <polygon points="-77.94,90 -38.97,67.5 -38.97,22.5 -77.94,0 -116.91,22.5 -116.91,67.5"/>
+    <polygon points="-77.94,0 -38.97,-22.5 -38.97,-67.5 -77.94,-90 -116.91,-67.5 -116.91,-22.5"/>
+  </g>
+</svg>
