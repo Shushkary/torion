@@ -1,0 +1,19 @@
+# Environment and secrets
+.env
+.env.*
+*.env
+oidc.env
+*env
+secrets/
+keys/
+*.pem
+*.key
+# Python artifacts
+.venv/
+venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
