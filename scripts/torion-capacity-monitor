@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -eu
+
+mount_point="${1:-/}"
+warn_percent="${TORION_CAPACITY_WARN_PERCENT:-80}"
+critical_percent="${TORION_CAPACITY_CRITICAL_PERCENT:-90}"
+
+usage_percent="$(df -P "$mount_point" | awk 'NR==2 {gsub("%", "", $5); print $5}')"
+available_kb="$(df -P -k "$mount_point" | awk 'NR==2 {print $4}')"
+
+report() {
+  message="$1"
+  logger -t torion-capacity "$message"
+  printf '%s\\n' "$message"
+}
+
+if [ "$usage_percent" -ge "$critical_percent" ]; then
+  report "level=critical mount=$mount_point usage_percent=$usage_percent available_kb=$available_kb"
+  exit 2
+fi
+if [ "$usage_percent" -ge "$warn_percent" ]; then
+  report "level=warning mount=$mount_point usage_percent=$usage_percent available_kb=$available_kb"
+  exit 1
+fi
+report "level=ok mount=$mount_point usage_percent=$usage_percent available_kb=$available_kb"

@@ -1,0 +1,3 @@
+17 4 * * * root /usr/bin/rkhunter --check --sk --rwo >> /var/log/torion/rkhunter.log 2>&1
+47 4 * * 0 root /usr/bin/debsums -s >> /var/log/torion/debsums.log 2>&1
+12 5 * * 0 root /usr/bin/aide --check >> /var/log/torion/aide.log 2>&1

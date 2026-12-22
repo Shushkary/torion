@@ -1,0 +1,10 @@
+[Unit]
+Description=Monthly retention-safe maintenance of WORM Restic repository
+
+[Timer]
+OnCalendar=monthly
+RandomizedDelaySec=4h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

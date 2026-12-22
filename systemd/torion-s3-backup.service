@@ -1,0 +1,16 @@
+[Unit]
+Description=TORION encrypted PostgreSQL backup to S3
+After=postgresql.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/torion-s3-backup
+User=root
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/torion-backups
+ReadWritePaths=/var/cache/torion-restic
+ReadWritePaths=/etc/torion

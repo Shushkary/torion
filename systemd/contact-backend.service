@@ -1,0 +1,14 @@
+[Unit]
+Description=ralta.ru contact form backend
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/contact-backend
+ExecStart=/usr/bin/python3 /opt/contact-backend/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

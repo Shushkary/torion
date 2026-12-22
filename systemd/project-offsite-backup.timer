@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily encrypted off-site Restic backup
+
+[Timer]
+OnCalendar=*-*-* 04:17:00
+RandomizedDelaySec=10m
+Persistent=true
+Unit=project-offsite-backup.service
+
+[Install]
+WantedBy=timers.target
