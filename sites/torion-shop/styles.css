@@ -181,3 +181,25 @@ h3 { font-size: 20px; line-height: 1.2; margin-bottom: 12px; }
   .pack-name { font-size: 38px; }
   .pack-values { font-size: 24px; }
 }
+
+/* --- Product cards (added 2026-12-23) --- */
+.product-cards { padding: 3rem 0 1rem; }
+.product-cards h2 { margin-bottom: 1.5rem; }
+.card-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+.product-card {
+  border: 1px solid rgba(168, 112, 60, 0.28);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.product-card h3 { margin: 0; font-size: 1.35rem; }
+.card-pack { margin: 0; color: #6b5c4d; font-size: 0.95rem; }
+.card-price { margin: 0.35rem 0 0; font-size: 1.5rem; font-weight: 600; }
+.muted-price { font-size: 0.95rem; font-weight: 400; color: #6b5c4d; }
+.card-note { margin: 0.5rem 0 1rem; color: #4a3f36; font-size: 0.95rem; }
+.product-card .btn { margin-top: auto; text-align: center; }
+.cards-footnote { margin: 1.25rem 0 0; color: #6b5c4d; font-size: 0.9rem; }
